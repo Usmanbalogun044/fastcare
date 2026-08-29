@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Little Nest — Book trusted childcare by the hour</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F1F5EF',
+          card: '#FFFFFF',
+          ink: '#173229',
+          forest: {
+            DEFAULT: '#1F4B42',
+            dark: '#123028',
+            light: '#2E6558',
+          },
+          marigold: '#F1A83B',
+          coral: '#EF7B67',
+          sage: '#CBD8C6',
+          mist: '#8FB0AE',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          hand: ['Caveat', 'cursive'],
+        },
+        borderRadius: {
+          '2xl': '1.25rem',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #F1F5EF; }
+
+  .tape {
+    position: absolute;
+    background: rgba(241,168,59,0.35);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .grain {
+    background-image: radial-gradient(rgba(23,50,41,0.05) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .stitch {
+    border-top: 2px dashed #CBD8C6;
+  }
+  .slot-open {
+    background: rgba(46,101,88,0.08);
+    border: 1.5px solid #2E6558;
+  }
+  .slot-booked {
+    background: rgba(239,123,103,0.12);
+    border: 1.5px solid #EF7B67;
+  }
+  .slot-open, .slot-booked {
+    color: #173229;
+  }
+  ::selection { background: #F1A83B; color: #173229; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .float-1 { animation: float1 6s ease-in-out infinite; }
+    .float-2 { animation: float2 7s ease-in-out infinite; }
+    @keyframes float1 { 0%,100%{transform: translateY(0px) rotate(-3deg);} 50%{transform: translateY(-8px) rotate(-1deg);} }
+    @keyframes float2 { 0%,100%{transform: translateY(0px) rotate(2deg);} 50%{transform: translateY(-10px) rotate(4deg);} }
+  }
+
+  .focus-ring:focus-visible {
+    outline: 3px solid #F1A83B;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body class="font-body text-ink antialiased">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-sage">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 focus-ring rounded-lg">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <circle cx="15" cy="15" r="14" stroke="#1F4B42" stroke-width="1.5"/>
+          <path d="M9 17c0-4 2.7-8 6-8s6 4 6 8" stroke="#1F4B42" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="15" cy="9.5" r="1.6" fill="#F1A83B"/>
+        </svg>
+        <span class="font-display font-semibold text-xl tracking-tight">Little Nest</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest-dark">
+        <a href="#how" class="hover:text-forest focus-ring rounded">How it works</a>
+        <a href="#availability" class="hover:text-forest focus-ring rounded">Availability</a>
+        <a href="#care" class="hover:text-forest focus-ring rounded">Care &amp; safety</a>
+        <a href="#reviews" class="hover:text-forest focus-ring rounded">Families say</a>
+      </nav>
+      <a href="#availability" class="focus-ring inline-flex items-center gap-2 bg-forest text-white text-sm font-semibold px-4 py-2.5 rounded-full hover:bg-forest-dark transition-colors">
+        Check availability
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 pt-16 pb-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="font-hand text-2xl text-coral -rotate-1 mb-1">one caregiver, your kids, real trust</p>
+        <h1 class="font-display font-semibold text-5xl sm:text-6xl leading-[1.05] tracking-tight text-forest-dark">
+          Book childcare the way you'd book a friend's help —
+          <span class="italic text-forest">just more reliable.</span>
+        </h1>
+        <p class="mt-6 text-lg text-ink/75 max-w-md">
+          I'm Amara — a licensed, background-checked caregiver taking bookings by the hour, the afternoon, or the week. Pick a window, see it confirmed, pay when it's booked. No agencies, no guesswork.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#availability" class="focus-ring inline-flex items-center gap-2 bg-marigold text-forest-dark font-semibold px-6 py-3.5 rounded-full hover:brightness-105 transition shadow-sm shadow-marigold/40">
+            See open times
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#173229" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="flex items-center gap-2 text-sm text-ink/70">
+            <span class="flex -space-x-2">
+              <span class="w-8 h-8 rounded-full bg-forest-light border-2 border-paper"></span>
+              <span class="w-8 h-8 rounded-full bg-coral border-2 border-paper"></span>
+              <span class="w-8 h-8 rounded-full bg-marigold border-2 border-paper"></span>
+            </span>
+            Trusted by 40+ neighborhood families
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature: weekly planner card -->
+      <div class="relative">
+        <div class="tape w-20 h-6 -rotate-6 -top-3 left-10 rounded-sm"></div>
+        <div class="tape w-20 h-6 rotate-3 -top-3 right-14 rounded-sm"></div>
+        <div class="relative bg-card rounded-2xl shadow-xl shadow-forest-dark/10 p-6 border border-sage grain">
+          <div class="flex items-center justify-between mb-4">
+            <p class="font-display font-semibold text-lg text-forest-dark">This week's nest</p>
+            <span class="font-hand text-lg text-coral rotate-2 inline-block">still 3 spots!</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2 text-center text-xs font-semibold text-ink/60 mb-2">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            <div class="space-y-2">
+              <div class="slot-booked rounded-lg py-2 text-[11px] leading-tight text-center">8–12<br/>Booked</div>
+              <div class="slot-open rounded-lg py-2 text-[11px] leading-tight text-center">1–5<br/>Open</div>
+            </div>
+            <div class="space-y-2">
+              <div class="slot-open rounded-lg py-2 text-[11px] leading-tight text-center">8–1<br/>Open</div>
+              <div class="slot-booked rounded-lg py-2 text-[11px] leading-tight text-center">1–6<br/>Booked</div>
+            </div>
+            <div class="space-y-2">
+              <div class="slot-booked rounded-lg py-2 text-[11px] leading-tight text-center">9–3<br/>Booked</div>
+              <div class="slot-open rounded-lg py-2 text-[11px] leading-tight text-center">3–6<br/>Open</div>
+            </div>
+            <div class="space-y-2">
+              <div class="slot-open rounded-lg py-2 text-[11px] leading-tight text-center">8–5<br/>Open</div>
+            </div>
+            <div class="space-y-2">
+              <div class="slot-open rounded-lg py-2 text-[11px] leading-tight text-center">8–12<br/>Open</div>
+              <div class="slot-booked rounded-lg py-2 text-[11px] leading-tight text-center">1–4<br/>Booked</div>
+            </div>
+          </div>
+          <div class="stitch my-4"></div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-ink/60">Updated live from Amara's calendar</span>
+            <span class="flex items-center gap-1.5 text-forest font-semibold">
+              <span class="w-2 h-2 rounded-full bg-forest inline-block"></span> Live
+            </span>
+          </div>
+        </div>
+        <svg class="float-1 absolute -right-6 -bottom-6 hidden sm:block" width="54" height="54" viewBox="0 0 54 54" fill="none"><path d="M27 4v46M4 27h46" stroke="#F1A83B" stroke-width="2.5" stroke-linecap="round"/><circle cx="27" cy="27" r="20" stroke="#F1A83B" stroke-width="1.5" stroke-dasharray="3 5"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="border-y border-sage bg-forest-dark/[0.03]">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm font-semibold text-forest-dark/80">
+      <span class="flex items-center gap-2">✓ Background-checked</span>
+      <span class="flex items-center gap-2">✓ CPR &amp; first-aid certified</span>
+      <span class="flex items-center gap-2">✓ 6 yrs experience, ages 6 mo–9 yrs</span>
+      <span class="flex items-center gap-2">✓ Insured &amp; bonded</span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="max-w-6xl mx-auto px-6 py-24">
+    <div class="max-w-xl mb-14">
+      <p class="font-hand text-2xl text-coral -rotate-1 mb-1">it takes about a minute</p>
+      <h2 class="font-display font-semibold text-4xl text-forest-dark">Three steps, start to confirmed</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="relative bg-card rounded-2xl p-7 border border-sage">
+        <span class="font-display italic text-5xl text-marigold">01</span>
+        <h3 class="font-display font-semibold text-xl mt-4 mb-2 text-forest-dark">Pick your window</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Choose a date and the exact time range you need — a school pickup, a full workday, or a weekend evening out.</p>
+      </div>
+      <div class="relative bg-card rounded-2xl p-7 border border-sage">
+        <span class="font-display italic text-5xl text-marigold">02</span>
+        <h3 class="font-display font-semibold text-xl mt-4 mb-2 text-forest-dark">Get instant confirmation</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Availability updates in real time, so what you see is what you get — no back-and-forth messages required.</p>
+      </div>
+      <div class="relative bg-card rounded-2xl p-7 border border-sage">
+        <span class="font-display italic text-5xl text-marigold">03</span>
+        <h3 class="font-display font-semibold text-xl mt-4 mb-2 text-forest-dark">Pay securely, relax</h3>
+        <p class="text-ink/70 text-sm leading-relaxed">Your card is only charged once the booking is confirmed. Receipts and details land straight in your inbox.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY / BOOKING -->
+  <section id="availability" class="bg-forest-dark">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-2">
+        <p class="font-hand text-2xl text-marigold -rotate-1 mb-1">book your window</p>
+        <h2 class="font-display font-semibold text-4xl text-white leading-tight">Choose a date, a time range, and you're set.</h2>
+        <p class="mt-5 text-white/70 leading-relaxed">
+          Rates are simple: one hourly rate, no hidden fees. Longer bookings (4+ hours) get a small discount automatically at checkout.
+        </p>
+        <div class="mt-8 flex items-center gap-4 text-white">
+          <span class="font-display text-4xl font-semibold">$18</span>
+          <span class="text-white/60 text-sm leading-tight">per hour<br/>2-hour minimum</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 bg-paper rounded-2xl p-6 sm:p-8 border border-sage shadow-2xl shadow-black/20">
+        <p class="font-display font-semibold text-lg text-forest-dark mb-5">New booking</p>
+
+        <label class="block text-xs font-semibold uppercase tracking-wide text-ink/50 mb-2">Date</label>
+        <div class="grid grid-cols-4 gap-2 mb-6">
+          <button class="focus-ring rounded-xl py-2.5 text-sm font-semibold border-2 border-sage bg-card hover:border-forest transition">Thu 3</button>
+          <button class="focus-ring rounded-xl py-2.5 text-sm font-semibold border-2 border-forest bg-forest text-white">Fri 4</button>
+          <button class="focus-ring rounded-xl py-2.5 text-sm font-semibold border-2 border-sage bg-card hover:border-forest transition">Sat 5</button>
+          <button class="focus-ring rounded-xl py-2.5 text-sm font-semibold border-2 border-sage bg-card hover:border-forest transition">Mon 7</button>
+        </div>
+
+        <label class="block text-xs font-semibold uppercase tracking-wide text-ink/50 mb-2">Time range</label>
+        <div class="flex items-center gap-3 mb-6">
+          <select class="focus-ring flex-1 rounded-xl border-2 border-sage bg-card py-2.5 px-3 text-sm font-semibold text-ink">
+            <option>1:00 PM</option>
+            <option selected>2:00 PM</option>
+            <option>3:00 PM</option>
+          </select>
+          <span class="text-ink/40 font-semibold">to</span>
+          <select class="focus-ring flex-1 rounded-xl border-2 border-sage bg-card py-2.5 px-3 text-sm font-semibold text-ink">
+            <option>5:00 PM</option>
+            <option selected>6:00 PM</option>
+            <option>7:00 PM</option>
+          </select>
+        </div>
+
+        <label class="block text-xs font-semibold uppercase tracking-wide text-ink/50 mb-2">Children</label>
+        <div class="flex gap-2 mb-6">
+          <button class="focus-ring rounded-full px-4 py-2 text-sm font-semibold border-2 border-forest bg-forest text-white">1 child</button>
+          <button class="focus-ring rounded-full px-4 py-2 text-sm font-semibold border-2 border-sage bg-card hover:border-forest">2 children</button>
+          <button class="focus-ring rounded-full px-4 py-2 text-sm font-semibold border-2 border-sage bg-card hover:border-forest">3+</button>
+        </div>
+
+        <div class="stitch mb-5"></div>
+
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-sm text-ink/60">4 hrs × $18/hr</span>
+          <span class="font-display font-semibold text-2xl text-forest-dark">$72.00</span>
+        </div>
+
+        <button class="focus-ring w-full bg-marigold text-forest-dark font-semibold py-3.5 rounded-full hover:brightness-105 transition flex items-center justify-center gap-2">
+          Continue to payment
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5h12M2 5a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1M2 5V4a1 1 0 011-1h10a1 1 0 011 1v1" stroke="#173229" stroke-width="1.4"/></svg>
+        </button>
+        <p class="text-center text-xs text-ink/45 mt-3">Card charged only after Amara confirms · Secure checkout</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE & SAFETY -->
+  <section id="care" class="max-w-6xl mx-auto px-6 py-24">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+      <div class="relative">
+        <div class="tape w-16 h-6 -rotate-3 -top-3 left-6 rounded-sm"></div>
+        <div class="bg-card rounded-2xl border border-sage p-8 grain">
+          <p class="font-hand text-2xl text-coral -rotate-1 mb-3">a note from Amara</p>
+          <p class="font-display italic text-2xl leading-snug text-forest-dark">
+            "I treat every booking like I'm watching a friend's kid — snacks packed, screens limited, and a full update waiting for you at pickup."
+          </p>
+          <p class="mt-5 text-sm font-semibold text-ink/60">— Amara Cole, your caregiver</p>
+        </div>
+      </div>
+      <div>
+        <p class="font-hand text-2xl text-coral -rotate-1 mb-1">what's checked, always</p>
+        <h2 class="font-display font-semibold text-4xl text-forest-dark mb-8">Care &amp; safety, upfront</h2>
+        <ul class="space-y-5">
+          <li class="flex gap-4">
+            <span class="shrink-0 w-9 h-9 rounded-full bg-forest/10 text-forest flex items-center justify-center font-semibold">✓</span>
+            <div><p class="font-semibold text-forest-dark">Background &amp; reference checked</p><p class="text-sm text-ink/65">Renewed annually, verified by a third-party service.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-9 h-9 rounded-full bg-forest/10 text-forest flex items-center justify-center font-semibold">✓</span>
+            <div><p class="font-semibold text-forest-dark">Certified in CPR &amp; pediatric first aid</p><p class="text-sm text-ink/65">Current certification on file, shared on request.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-9 h-9 rounded-full bg-forest/10 text-forest flex items-center justify-center font-semibold">✓</span>
+            <div><p class="font-semibold text-forest-dark">Insured &amp; bonded</p><p class="text-sm text-ink/65">Coverage details available before you book.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-9 h-9 rounded-full bg-forest/10 text-forest flex items-center justify-center font-semibold">✓</span>
+            <div><p class="font-semibold text-forest-dark">Cancel free, up to 24 hours ahead</p><p class="text-sm text-ink/65">Plans change — you won't be charged for it.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="bg-forest-dark/[0.03] border-y border-sage">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <p class="font-hand text-2xl text-coral -rotate-1 mb-1">from the neighborhood</p>
+      <h2 class="font-display font-semibold text-4xl text-forest-dark mb-12">Families say</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-marigold/20 rounded-2xl p-6 rotate-1 border border-marigold/40">
+          <p class="text-sm leading-relaxed text-ink/80">"Booked a 3-hour window for a work call emergency and had a confirmation in minutes. My son still asks when Amara's coming back."</p>
+          <p class="font-hand text-xl text-forest-dark mt-4">— Tolu, parent of one</p>
+        </div>
+        <div class="bg-coral/15 rounded-2xl p-6 -rotate-1 border border-coral/30">
+          <p class="text-sm leading-relaxed text-ink/80">"The live availability calendar means I'm not stuck waiting for a reply. I just pick a slot and pay — done."</p>
+          <p class="font-hand text-xl text-forest-dark mt-4">— Ngozi, parent of two</p>
+        </div>
+        <div class="bg-forest/10 rounded-2xl p-6 rotate-1 border border-forest/20">
+          <p class="text-sm leading-relaxed text-ink/80">"Feels like having a trusted aunt on call. The background check details put us at ease before the first booking even started."</p>
+          <p class="font-hand text-xl text-forest-dark mt-4">— David &amp; Kemi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="max-w-6xl mx-auto px-6 py-24 text-center">
+    <p class="font-hand text-2xl text-coral -rotate-1 mb-1">ready when you are</p>
+    <h2 class="font-display font-semibold text-4xl sm:text-5xl text-forest-dark max-w-2xl mx-auto leading-tight">
+      Find a window that works and book it in under a minute.
+    </h2>
+    <a href="#availability" class="focus-ring mt-8 inline-flex items-center gap-2 bg-forest text-white font-semibold px-8 py-4 rounded-full hover:bg-forest-dark transition">
+      Check Amara's availability
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-sage">
+    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink/55">
+      <span class="flex items-center gap-2 font-display font-semibold text-forest-dark">
+        <svg width="20" height="20" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="14" stroke="#1F4B42" stroke-width="1.5"/><path d="M9 17c0-4 2.7-8 6-8s6 4 6 8" stroke="#1F4B42" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="9.5" r="1.6" fill="#F1A83B"/></svg>
+        Little Nest
+      </span>
+      <span>© 2026 Little Nest. This is a concept page for demonstration purposes.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Cosmetic-only interactivity for the mock booking widget
+    document.querySelectorAll('#availability .grid.grid-cols-4 button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#availability .grid.grid-cols-4 button').forEach(b => {
+          b.classList.remove('border-forest','bg-forest','text-white');
+          b.classList.add('border-sage','bg-card');
+        });
+        btn.classList.remove('border-sage','bg-card');
+        btn.classList.add('border-forest','bg-forest','text-white');
+      });
+    });
+    document.querySelectorAll('#availability .flex.gap-2 button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#availability .flex.gap-2 button').forEach(b => {
+          b.classList.remove('border-forest','bg-forest','text-white');
+          b.classList.add('border-sage','bg-card');
+        });
+        btn.classList.remove('border-sage','bg-card');
+        btn.classList.add('border-forest','bg-forest','text-white');
+      });
+    });
+  </script>
+</body>
+</html>
